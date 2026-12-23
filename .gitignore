@@ -1,0 +1,9 @@
+﻿.env
+__pycache__/
+*.py[cod]
+securelink.db
+.venv/
+*.zip
+app_backup.py
+app_before_update.py
+app_current_backup.py
