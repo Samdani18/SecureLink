@@ -1,159 +1,871 @@
-﻿<html lang="en">
+﻿<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SecureLink: Scan. Detect. Stay Safe.</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#fff;--fg:#111;--mute:#71717a;--line:#e4e4e7;--red:#b42318;--green:#287a46}
-[data-theme=dark]{--bg:#17181c;--fg:#f4f4f5;--mute:#a1a1aa;--line:#32333a;--red:#f97066;--green:#6cc08b}
-*{box-sizing:border-box}
-body{margin:0;font:15px/1.6 Inter,system-ui,sans-serif;background:var(--bg);color:var(--fg)}
-aside{position:fixed;inset:0 auto 0 0;width:232px;background:#101114;color:#fff;padding:24px 14px}
-.logo{display:flex;gap:10px;align-items:center;font-weight:700;font-size:18px;color:#fff;text-decoration:none;padding:0 10px 24px}
-svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;flex:none}
-nav a{display:flex;gap:12px;align-items:center;padding:9px 12px;color:#a1a1aa;text-decoration:none;border-radius:8px;white-space:nowrap}
-nav a.on{background:#24262b;color:#fff}
-main{margin-left:232px;padding:44px 5vw;max-width:1100px}
-h1{margin:0;font-size:30px;letter-spacing:-.02em}h2{font-size:17px;margin:32px 0 10px}
-p{color:var(--mute);max-width:70ch}
-.row{display:flex;gap:10px;margin:22px 0;flex-wrap:wrap}
-input[type=url],input[type=text],select{font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--fg)}
-.row input{flex:1;min-width:200px}
-button{font:inherit;font-weight:600;padding:11px 20px;border:0;border-radius:9px;background:var(--fg);color:var(--bg);cursor:pointer}
-button:disabled{opacity:.5}
-:focus-visible{outline:2px solid var(--mute);outline-offset:2px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.card{border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 1px 3px #0000000a;overflow-wrap:anywhere}
-.card small{display:block;color:var(--mute)}.card b{font-size:17px}
-.banner{border-left:5px solid var(--mute);margin:12px 0}
-.MALICIOUS,.SUSPICIOUS{color:var(--red)}.SAFE{color:var(--green)}.INCONCLUSIVE{color:var(--mute)}
-.banner.MALICIOUS,.banner.SUSPICIOUS{border-left-color:var(--red)}.banner.SAFE{border-left-color:var(--green)}
-.table{overflow-x:auto}table{width:100%;border-collapse:collapse}
-td,th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}td:first-child{overflow-wrap:anywhere;min-width:180px}
-.spin{display:inline-block;width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--fg);border-radius:50%;animation:s .8s linear infinite;vertical-align:middle}
-@keyframes s{to{transform:rotate(360deg)}}
-@media(max-width:760px){aside{position:static;width:auto;padding:14px}.logo{padding-bottom:10px}nav{display:flex;overflow-x:auto}main{margin:0;padding:24px 16px}}
-aside{width:248px;display:flex;flex-direction:column;overflow-y:auto}
-.logo{flex-direction:column;gap:2px;text-align:center;padding-bottom:36px}.logo svg{width:76px;height:76px}.logo b{font-size:23px}.logo span{font-size:12px;font-weight:400;color:#a1a1aa}
-nav a{padding:13px 18px;margin-bottom:4px;border-left:4px solid transparent}nav a.on{border-left-color:#fff}
-.tip{margin-top:auto;display:flex;gap:12px;align-items:center;padding:14px;border-radius:10px;background:#1c1d21;font-size:13px}
-header{margin-left:248px;height:64px;display:flex;justify-content:flex-end;align-items:center;gap:22px;padding:0 36px;border-bottom:1px solid var(--line)}
-header button{background:none;color:var(--fg);padding:0}header a{color:var(--fg)}header svg{width:30px;height:30px}
-main{margin-left:248px;padding:36px 4vw;max-width:1280px}
-.hero{display:flex;justify-content:space-between;align-items:center;gap:20px}.hero h1{font-size:clamp(30px,4vw,48px);line-height:1.15;margin:16px 0}.hero p{font-size:18px;max-width:34ch}
-.hero>svg{width:340px;height:230px;stroke-width:1}
-.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:30px;padding:6px 16px;font-weight:600;font-size:14px}
-.row{border:1px solid var(--line);border-radius:14px;padding:22px;align-items:center}
-.row button{display:flex;gap:10px;align-items:center;padding:17px 34px}
-.field{flex:1;display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:10px;padding:0 16px;min-width:220px}.row .field input{border:0;padding:17px 0;min-width:0;width:100%}
-.result{border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:18px}
-.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}.top h2{margin:0}
-.body{display:flex;gap:32px;margin:24px 0}
-.mark{text-align:center;padding-right:32px;border-right:1px solid var(--line)}
-.ring{width:140px;height:140px;border-radius:50%;border:5px solid currentColor;display:flex;align-items:center;justify-content:center;margin-bottom:10px}.ring svg{width:72px;height:72px}
-.pill{display:inline-block;border-radius:20px;padding:2px 16px;font-weight:600;background:#71717a1f}
-.info{min-width:0;overflow-wrap:anywhere}.info h3{margin:0 0 8px;font-size:23px}
-.url{display:inline-flex;gap:12px;align-items:center;background:#71717a1a;border-radius:20px;padding:6px 16px;font-weight:600}.url button{background:none;color:var(--fg);padding:0}
-dl{display:grid;grid-template-columns:190px 1fr;gap:8px;margin:0}dd{margin:0}
-.advice{background:#71717a14;border-radius:10px;padding:14px 20px}
-@media(max-width:900px){.hero>svg{display:none}.body{flex-direction:column}.mark{border:0;padding:0}.ring{margin:0 auto 10px}dl{grid-template-columns:1fr}}
-@media(max-width:760px<!doctype html>
-){aside{width:auto}.logo{flex-direction:row;gap:10px;padding-bottom:10px}.logo svg{width:30px;height:30px}.logo span,.tip{display:none}header{margin:0;padding:0 16px}main{margin:0}.row button{width:100%;justify-content:center}}
-.wave{position:absolute;left:0;bottom:0;width:100%;height:140px;stroke:#34353c;stroke-width:1;pointer-events:none}aside{padding-bottom:150px}@media(max-width:760px){.wave{display:none}aside{padding-bottom:14px}}
-.hero>.art{width:465px;max-width:45%;height:auto;mix-blend-mode:multiply}[data-theme=dark] .hero>.art{filter:invert(1);mix-blend-mode:screen}@media(max-width:900px){.hero>.art{display:none}}
-.hero>.art{width:465px;max-width:45%;height:auto;stroke:none;mix-blend-mode:normal;filter:none}[data-theme=dark] .hero>.art{filter:none;mix-blend-mode:normal}[data-theme=dark] .art .globe{opacity:.16}[data-theme=dark] .art .ink{filter:invert(1)}
-.result{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:26px 28px;box-shadow:0 2px 8px #0000000a}
-.result .top{align-items:center}.result .top h2{display:flex;align-items:center;gap:16px;font-size:26px}.result .top h2 svg{width:30px;height:30px;stroke-width:2.2}
-.result .top span{display:flex;align-items:center;gap:12px;font-size:16px}.result .top span svg{width:22px;height:22px}
-.result .body{gap:32px;margin:30px 0 24px}.result .mark{width:238px;flex:none;padding:6px 24px 0 0;border-right:2px solid var(--line)}
-.result .ring{width:140px;height:140px;margin:0 auto 12px;border:5px solid color-mix(in srgb,currentColor 16%,transparent);background:color-mix(in srgb,currentColor 6%,transparent)}.result .ring svg{width:82px;height:82px}
-.result .pill{font-size:18px;font-weight:700;padding:4px 18px;background:color-mix(in srgb,currentColor 14%,transparent)}
-.result .info h3{font-size:29px;margin:0 0 12px;line-height:1.3}.result .url{font-size:18px;padding:7px 18px;gap:26px}.result .url button{display:flex}
-.result .info p{color:var(--fg);font-size:18px;max-width:none;margin:14px 0 18px}
-.facts{display:grid;grid-template-columns:24px 185px 1fr;gap:14px 16px;align-items:center;font-size:17px}.facts>svg{width:24px;height:24px;stroke-width:2}.facts .pill{font-size:16px;padding:1px 14px}
-.result .advice{display:flex;align-items:center;gap:22px;padding:16px 24px}.result .advice svg{width:34px;height:34px}
-@media print {
-  body.print-report * {
-    visibility: hidden !important;
-  }
+:root {
+  --bg: #fff;
+  --fg: #111;
+  --mute: #71717a;
+  --line: #e4e4e7;
+  --red: #b42318;
+  --green: #287a46;
+}
 
-  body.print-report .result,
-  body.print-report .result * {
-    visibility: visible !important;
-  }
+[data-theme="dark"] {
+  --bg: #17181c;
+  --fg: #f4f4f5;
+  --mute: #a1a1aa;
+  --line: #32333a;
+  --red: #f97066;
+  --green: #6cc08b;
+}
 
-  body.print-report .result {
-    position: absolute;
-    top: 0;
-    left: 0;
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font: 15px/1.6 Inter, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  flex-shrink: 0;
+}
+
+h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: -.02em;
+}
+
+h2 {
+  font-size: 17px;
+  margin: 32px 0 10px;
+}
+
+h3 { margin-top: 0; }
+
+p {
+  color: var(--mute);
+  max-width: 70ch;
+}
+
+a { color: inherit; }
+
+button, input, select { font: inherit; }
+
+button {
+  font-weight: 600;
+  padding: 11px 20px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--fg);
+  color: var(--bg);
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--mute);
+  outline-offset: 2px;
+}
+
+/* SIDEBAR */
+
+aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 248px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 24px 14px 150px;
+  background: #101114;
+  color: #fff;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0 10px 36px;
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.logo svg {
+  width: 76px;
+  height: 76px;
+}
+
+.logo b { font-size: 23px; }
+
+.logo span {
+  color: #a1a1aa;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 18px;
+  margin-bottom: 4px;
+  border-left: 4px solid transparent;
+  border-radius: 8px;
+  color: #a1a1aa;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+nav a.on {
+  background: #24262b;
+  color: #fff;
+  border-left-color: #fff;
+}
+
+.tip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding: 14px;
+  border-radius: 10px;
+  background: #1c1d21;
+  font-size: 13px;
+}
+
+.wave {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 140px;
+  stroke: #34353c;
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+/* HEADER */
+
+header {
+  height: 64px;
+  margin-left: 248px;
+  padding: 0 36px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+header button {
+  padding: 0;
+  background: none;
+  color: var(--fg);
+}
+
+header a { color: var(--fg); }
+
+header svg {
+  width: 30px;
+  height: 30px;
+}
+
+/* MAIN */
+
+main {
+  width: calc(100% - 248px);
+  max-width: 1280px;
+  margin-left: 248px;
+  padding: 36px 4vw;
+  min-width: 0;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.hero h1 {
+  margin: 16px 0;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.15;
+}
+
+.hero p {
+  max-width: 34ch;
+  font-size: 18px;
+}
+
+.hero > svg {
+  width: 340px;
+  height: 230px;
+  stroke-width: 1;
+}
+
+.hero > .art {
+  width: 465px;
+  max-width: 45%;
+  height: auto;
+  stroke: none;
+  mix-blend-mode: normal;
+}
+
+[data-theme="dark"] .hero > .art {
+  filter: none;
+  mix-blend-mode: normal;
+}
+
+[data-theme="dark"] .art .globe { opacity: .16; }
+[data-theme="dark"] .art .ink { filter: invert(1); }
+
+/* BADGE */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* FORM */
+
+.row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.field {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.field input {
+  width: 100%;
+  min-width: 0;
+  padding: 17px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--fg);
+}
+
+.row button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 17px 34px;
+}
+
+input[type="text"],
+input[type="url"],
+select {
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* CARDS */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px #0000000a;
+  overflow-wrap: anywhere;
+}
+
+.card small {
+  display: block;
+  color: var(--mute);
+}
+
+.card b { font-size: 17px; }
+
+/* RESULT */
+
+.result {
+  margin-bottom: 18px;
+  padding: 26px 28px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow: 0 2px 8px #0000000a;
+}
+
+.result .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.result .top h2 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  font-size: 26px;
+}
+
+.result .top h2 svg {
+  width: 30px;
+  height: 30px;
+  stroke-width: 2.2;
+}
+
+.result .top span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+}
+
+.result .top span svg {
+  width: 22px;
+  height: 22px;
+}
+
+.result .body {
+  display: flex;
+  gap: 32px;
+  margin: 30px 0 24px;
+}
+
+.result .mark {
+  width: 238px;
+  flex: none;
+  padding: 6px 24px 0 0;
+  border-right: 2px solid var(--line);
+  text-align: center;
+}
+
+.ring {
+  width: 140px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  border: 5px solid currentColor;
+  border-radius: 50%;
+}
+
+.result .ring {
+  border-color: color-mix(in srgb, currentColor 16%, transparent);
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+.result .ring svg {
+  width: 82px;
+  height: 82px;
+}
+
+.pill {
+  display: inline-block;
+  padding: 2px 16px;
+  border-radius: 20px;
+  background: #71717a1f;
+  font-weight: 600;
+}
+
+.result .pill {
+  padding: 4px 18px;
+  font-size: 18px;
+  font-weight: 700;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.info {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.info h3 {
+  margin: 0 0 12px;
+  font-size: 29px;
+  line-height: 1.3;
+}
+
+.result .url {
+  display: inline-flex;
+  align-items: center;
+  gap: 26px;
+  padding: 7px 18px;
+  border-radius: 20px;
+  background: #71717a1a;
+  font-size: 18px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.result .url button {
+  display: flex;
+  padding: 0;
+  background: none;
+  color: var(--fg);
+}
+
+.result .info p {
+  max-width: none;
+  margin: 14px 0 18px;
+  color: var(--fg);
+  font-size: 18px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 24px 185px 1fr;
+  align-items: center;
+  gap: 14px 16px;
+  font-size: 17px;
+}
+
+.facts > svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2;
+}
+
+.facts .pill {
+  padding: 1px 14px;
+  font-size: 16px;
+}
+
+.result .advice {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 16px 24px;
+  border-radius: 10px;
+  background: #71717a14;
+}
+
+.result .advice svg {
+  width: 34px;
+  height: 34px;
+}
+
+/* VERDICT */
+
+.MALICIOUS,
+.SUSPICIOUS { color: var(--red); }
+
+.SAFE { color: var(--green); }
+
+.INCONCLUSIVE { color: var(--mute); }
+
+.banner {
+  margin: 12px 0;
+  border-left: 5px solid var(--mute);
+}
+
+.banner.MALICIOUS,
+.banner.SUSPICIOUS { border-left-color: var(--red); }
+
+.banner.SAFE { border-left-color: var(--green); }
+
+/* TABLE */
+
+.table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td, th {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+td:first-child {
+  min-width: 180px;
+  overflow-wrap: anywhere;
+}
+
+/* OTHER */
+
+dl {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 8px;
+  margin: 0;
+}
+
+dd { margin: 0; }
+
+.advice {
+  padding: 14px 20px;
+  border-radius: 10px;
+  background: #71717a14;
+}
+
+.spin {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--line);
+  border-top-color: var(--fg);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* TABLET */
+
+@media screen and (max-width: 900px) {
+  .hero > svg,
+  .hero > .art { display: none; }
+
+  .result .body { flex-direction: column; }
+
+  .result .mark {
     width: 100%;
-    border: none;
-    box-shadow: none;
+    padding: 0;
+    border: 0;
   }
 
-  body.print-report .result button {
-    display: none;
+  .result .ring { margin: 0 auto 10px; }
+
+  .facts {
+    grid-template-columns: 24px minmax(0, 1fr);
   }
+
+  .facts > span:nth-child(3n) { grid-column: 2; }
+
+  dl { grid-template-columns: 1fr; }
 }
-@media print {
-  @page { size: A4; margin: 15mm; }
 
-  html, body {
-    width: 100% !important;
-    height: auto !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: white !important;
+/* MOBILE */
+
+@media screen and (max-width: 760px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
   }
 
-  body * { visibility: hidden !important; }
+  body { display: block; }
 
-  .result, .result * {
-    visibility: visible !important;
+  aside {
+    position: relative;
+    inset: auto;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 14px;
+    overflow: visible;
   }
 
+  .logo {
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    padding: 0 4px 12px;
+    text-align: left;
+  }
+
+  .logo svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .logo span,
+  .tip,
+  .wave { display: none; }
+
+  nav {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    max-width: 100%;
+    gap: 6px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: thin;
+  }
+
+  nav a {
+    flex: 0 0 auto;
+    padding: 9px 11px;
+    margin: 0;
+    border-left: 0;
+    font-size: 13px;
+  }
+
+  header {
+    width: 100%;
+    height: 58px;
+    margin: 0;
+    padding: 0 16px;
+  }
+
+  main {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 22px 16px 35px;
+  }
+
+  .hero {
+    display: block;
+    width: 100%;
+  }
+
+  .hero > svg,
+  .hero > .art { display: none; }
+
+  .hero h1 {
+    font-size: clamp(27px, 8vw, 36px);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .hero p { max-width: 100%; }
+
+  .row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .row .field,
+  .row input,
+  .row select,
+  .row button {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .row .field { flex: none; }
+
+  .row button { justify-content: center; }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+
+  .card,
   .result {
-    position: static !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding: 16px !important;
-    box-sizing: border-box !important;
-    box-shadow: none !important;
-    overflow: visible !important;
-    transform: none !important;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
   }
 
-  .result * {
-    overflow-wrap: anywhere !important;
-    word-break: normal !important;
+  .result { padding: 16px; }
+
+  .result .top {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  .no-print { display: none !important; }
+  .result .body {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .result .mark {
+    width: 100%;
+    padding: 0;
+    border: 0;
+  }
+
+  .result .info {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .result .info h3 { font-size: 23px; }
+
+  .result .url {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    gap: 10px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .facts {
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 9px 10px;
+  }
+
+  .facts > span:nth-child(3n) { grid-column: 2; }
+
+  dl { grid-template-columns: minmax(0, 1fr); }
+
+  .table {
+    max-width: 100%;
+    overflow-x: auto;
+  }
 }
+
+/* PRINT REPORT */
+
 @media print {
   @page {
     size: A4;
     margin: 12mm;
   }
 
-  html, body {
+  html,
+  body {
     width: 100% !important;
     height: auto !important;
+    min-height: 0 !important;
     margin: 0 !important;
     padding: 0 !important;
-    background: white !important;
+    background: #fff !important;
     color: #111 !important;
     overflow: visible !important;
   }
 
+  body {
+    display: block !important;
+    font-size: 10pt !important;
+  }
+
+  /* Hide the whole application except the report */
+
   body * {
-    visibility: visible !important;
+    visibility: hidden !important;
     box-sizing: border-box !important;
   }
 
-  .no-print, button {
+  .print-report,
+  .print-report * {
+    visibility: visible !important;
+  }
+
+  aside,
+  header,
+  nav,
+  button,
+  .no-print {
     display: none !important;
+  }
+
+  main {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .print-report {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    color: #111 !important;
+    overflow: visible !important;
+  }
+
+  .print-report * {
+    color: #111 !important;
+    box-sizing: border-box !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .print-report h1,
+  .print-report h2,
+  .print-report h3 {
+    margin-top: 18px !important;
+    margin-bottom: 9px !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
   }
 
   .result {
@@ -162,280 +874,694 @@ dl{display:grid;grid-template-columns:190px 1fr;gap:8px;margin:0}dd{margin:0}
     max-width: 100% !important;
     margin: 0 0 15px !important;
     padding: 15px !important;
+    border: 1px solid #ddd !important;
+    border-radius: 8px !important;
+    background: #fff !important;
     box-shadow: none !important;
     overflow: visible !important;
   }
 
-  .grid, .facts {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 10px !important;
-    width: 100% !important;
+  .result .top {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
   }
 
-  .grid > *, .facts > * {
+  .result .top h2 { font-size: 19px !important; }
+
+  .result .top span { font-size: 10px !important; }
+
+  .result .body {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: flex-start !important;
+    gap: 18px !important;
+    margin: 20px 0 !important;
+  }
+
+  .result .mark {
+    width: 145px !important;
+    flex: 0 0 145px !important;
+    padding: 6px 12px 0 0 !important;
+    border-right: 1px solid #ddd !important;
+  }
+
+  .result .ring {
+    width: 100px !important;
+    height: 100px !important;
+    margin: 0 auto 10px !important;
+  }
+
+  .result .ring svg {
+    width: 60px !important;
+    height: 60px !important;
+  }
+
+  .result .info {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+
+  .result .info h3 {
+    font-size: 20px !important;
+    line-height: 1.3 !important;
+  }
+
+  .result .url {
+    display: inline-flex !important;
+    max-width: 100% !important;
+    font-size: 11px !important;
+    gap: 8px !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+
+  .result .info p {
+    font-size: 11px !important;
+  }
+
+  .result .facts {
+    display: grid !important;
+    grid-template-columns: 20px minmax(100px, 130px) minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    font-size: 10px !important;
+  }
+
+  .result .facts > * {
     min-width: 0 !important;
     max-width: 100% !important;
     overflow-wrap: anywhere !important;
   }
 
-  h1, h2, h3, p {
-    overflow-wrap: anywhere !important;
-  }
+  .result .facts .pill { font-size: 10px !important; }
 
-  svg {
-    max-width: 100% !important;
-  }
-
-  * {
-    transform: none !important;
-  }
-}
-@media print {
-  @page {
-    size: A4;
-    margin: 12mm;
-  }
-
-  html, body {
-    width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #fff !important;
-    color: #111 !important;
-    overflow: visible !important;
-  }
-
-  body * {
-    visibility: hidden !important;
-  }
-
-  .print-report,
-  .print-report * {
-    visibility: visible !important;
-    box-sizing: border-box !important;
-  }
-
-  .print-report {
-    position: absolute !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 100% !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    color: #111 !important;
-    background: #fff !important;
-  }
-
-  .print-report .result {
-    width: 100% !important;
-    max-width: 100% !important;
-    position: static !important;
-    margin: 0 0 16px !important;
-    box-shadow: none !important;
-    overflow: visible !important;
-  }
-
-  .print-report .body {
+  .result .advice {
     display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: flex-start !important;
-    gap: 16px !important;
-  }
-
-  .print-report .facts {
-    grid-template-columns: 24px minmax(100px, 150px) minmax(0, 1fr) !important;
-    gap: 8px !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 12px !important;
+    background: #f5f5f5 !important;
+    font-size: 11px !important;
   }
 
   .print-report .grid {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 12px !important;
+    gap: 9px !important;
     width: 100% !important;
   }
 
   .print-report .grid > *,
-  .print-report .facts > * {
+  .print-report .card {
     min-width: 0 !important;
+    max-width: 100% !important;
+    background: #fff !important;
+    box-shadow: none !important;
     overflow-wrap: anywhere !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-report .card {
+    padding: 11px !important;
+    border: 1px solid #ddd !important;
+  }
+
+  .print-report .card small {
+    font-size: 9px !important;
+  }
+
+  .print-report .card b {
+    font-size: 12px !important;
+  }
+
+  .print-report ul {
+    padding-left: 20px !important;
+  }
+
+  .print-report li {
+    margin-bottom: 5px !important;
+    font-size: 10px !important;
+  }
+
+  .print-report p {
+    font-size: 10px !important;
+  }
+
+  .print-report .table {
+    overflow: visible !important;
+  }
+
+  .print-report table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  .print-report td,
+  .print-report th {
+    font-size: 10px !important;
+    padding: 7px !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .print-report .result,
+  .print-report .card,
+  .print-report .advice {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
 
   .print-report svg {
     max-width: 100% !important;
-    flex-shrink: 0 !important;
   }
 
-  .print-report h2,
-  .print-report h3,
-  .print-report p {
-    overflow-wrap: anywhere !important;
-  }
-
-  .print-report .no-print,
-  .print-report button {
-    display: none !important;
-  }
-
-  .print-report .card,
-  .print-report .result,
-  .print-report .advice {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  .print-report * {
+  * {
     transform: none !important;
+    animation: none !important;
   }
 }
 </style>
 </head>
+
 <body>
+
 <aside>
-  <a class="logo" href="#home"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.400 9 8 11 4.600-2 8-6 8-11V5z"/><rect x="8.500" y="11" width="7" height="5" rx="1"/><path d="M10 11V9.500a2 2 0 0 1 4 0V11"/></svg><b>SecureLink</b><span>Scan. Detect. Stay Safe.</span></a>
+  <a class="logo" href="#home">
+    <svg viewBox="0 0 24 24">
+      <path d="M12 2 4 5v6c0 5 3.400 9 8 11 4.600-2 8-6 8-11V5z"/>
+      <rect x="8.500" y="11" width="7" height="5" rx="1"/>
+      <path d="M10 11V9.500a2 2 0 0 1 4 0V11"/>
+    </svg>
+    <b>SecureLink</b>
+    <span>Scan. Detect. Stay Safe.</span>
+  </a>
+
   <nav></nav>
-  <div class="tip"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.400 9 8 11 4.600-2 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg><div><b>Stay Safe Online</b><br><small>Be alert. Avoid threats.</small></div></div>
-<svg class="wave" viewBox="0 0 248 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20C90 100 150 30 248 35M0 45C80 130 160 40 248 55M0 112C90 70 140 140 248 125"/></svg></aside>
-<header><button id="mode" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button><a href="#settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="9" r="3"/><path d="M6 19c1-3 3-4 6-4s5 1 6 4"/></svg></a></header>
+
+  <div class="tip">
+    <svg viewBox="0 0 24 24">
+      <path d="M12 2 4 5v6c0 5 3.400 9 8 11 4.600-2 8-6 8-11V5z"/>
+      <path d="m9 12 2 2 4-4"/>
+    </svg>
+    <div>
+      <b>Stay Safe Online</b><br>
+      <small>Be alert. Avoid threats.</small>
+    </div>
+  </div>
+
+  <svg class="wave" viewBox="0 0 248 140" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 20C90 100 150 30 248 35M0 45C80 130 160 40 248 55M0 112C90 70 140 140 248 125"/>
+  </svg>
+</aside>
+
+<header>
+  <button id="mode" aria-label="Switch light or dark theme">
+    <svg viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>
+    </svg>
+  </button>
+
+  <a href="#settings" aria-label="Settings">
+    <svg viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10"/>
+      <circle cx="12" cy="9" r="3"/>
+      <path d="M6 19c1-3 3-4 6-4s5 1 6 4"/>
+    </svg>
+  </a>
+</header>
+
 <main id="view"></main>
+
 <script>
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? "—").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+
 const pages = {
-  home: ["Home", "M3 11 12 3l9 8v10H3z"], history: ["Scan History", "M12 7v5l3 2M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0"],
-  phishing: ["Phishing Detection", "M15 3v11a5 5 0 0 1-10 0v-3l3 3"], malware: ["Malware Detection", "M8 8h8v8a4 4 0 0 1-8 0zM4 10h4M16 10h4M4 18h4M16 18h4M9 8a3 3 0 0 1 6 0"],
-  about: ["About", "M12 11v6M12 7v1M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0"], settings: ["Settings", "M4 7h16M4 17h16M9 4v6M15 14v6"]
+  home: ["Home", "M3 11 12 3l9 8v10H3z"],
+  history: ["Scan History", "M12 7v5l3 2M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0"],
+  phishing: ["Phishing Detection", "M15 3v11a5 5 0 0 1-10 0v-3l3 3"],
+  malware: ["Malware Detection", "M8 8h8v8a4 4 0 0 1-8 0zM4 10h4M16 10h4M4 18h4M16 18h4M9 8a3 3 0 0 1 6 0"],
+  about: ["About", "M12 11v6M12 7v1M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0"],
+  settings: ["Settings", "M4 7h16M4 17h16M9 4v6M15 14v6"]
 };
+
 const OFFLINE = location.protocol !== "http:" && location.protocol !== "https:";
 const memory = {};
+
 const store = {
-  get: k => { try { return localStorage.getItem(k) ?? memory[k] ?? null; } catch { return memory[k] ?? null; } },
-  set: (k, v) => { memory[k] = v; try { localStorage.setItem(k, v); } catch {} }
+  get: k => {
+    try {
+      return localStorage.getItem(k) ?? memory[k] ?? null;
+    } catch {
+      return memory[k] ?? null;
+    }
+  },
+  set: (k, v) => {
+    memory[k] = v;
+    try {
+      localStorage.setItem(k, v);
+    } catch {}
+  }
 };
-const BRANDS = {paypal:"paypal.com",google:"google.com",microsoft:"microsoft.com",apple:"apple.com",amazon:"amazon.com",netflix:"netflix.com",facebook:"facebook.com",instagram:"instagram.com",whatsapp:"whatsapp.com"};
+
+const BRANDS = {
+  paypal: "paypal.com",
+  google: "google.com",
+  microsoft: "microsoft.com",
+  apple: "apple.com",
+  amazon: "amazon.com",
+  netflix: "netflix.com",
+  facebook: "facebook.com",
+  instagram: "instagram.com",
+  whatsapp: "whatsapp.com"
+};
 
 function localScan(raw) {
   raw = (raw || "").trim();
-  if (!raw || raw.length > 2048 || /[\s\\]/.test(raw)) throw new Error("Enter one URL without spaces (up to 2048 characters).");
+
+  if (!raw || raw.length > 2048 || /[\s\\]/.test(raw)) {
+    throw new Error("Enter one URL without spaces (up to 2048 characters).");
+  }
+
   let u;
-  try { u = new URL(raw.includes("://") ? raw : "http://" + raw); } catch { throw new Error("That is not a valid URL."); }
-  if (!["http:", "https:"].includes(u.protocol)) throw new Error("Only http and https URLs can be scanned.");
-  const host = u.hostname.replace(/\.$/, ""), isIp = /^[\d.]+$/.test(host) || host.startsWith("[");
-  if ((!isIp && !host.includes(".")) || /^(127\.|10\.|192\.168\.|169\.254\.|0\.|172\.(1[6-9]|2\d|3[01])\.|\[(::|f[cde]))|\.(local|localhost|internal)$/.test(host)) throw new Error("Enter a public domain such as example.com.");
+
+  try {
+    u = new URL(raw.includes("://") ? raw : "http://" + raw);
+  } catch {
+    throw new Error("That is not a valid URL.");
+  }
+
+  if (!["http:", "https:"].includes(u.protocol)) {
+    throw new Error("Only http and https URLs can be scanned.");
+  }
+
+  const host = u.hostname.replace(/\.$/, "");
+  const isIp = /^[\d.]+$/.test(host) || host.startsWith("[");
+
+  if ((!isIp && !host.includes(".")) || /^(127\.|10\.|192\.168\.|169\.254\.|0\.|172\.(1[6-9]|2\d|3[01])\.|\[(::|f[cde]))|\.(local|localhost|internal)$/.test(host)) {
+    throw new Error("Enter a public domain such as example.com.");
+  }
+
   const userinfo = !!(u.username || u.password);
   u.username = u.password = u.hash = "";
-  const url = u.href, found = [], add = (kind, points, text) => found.push({kind, points, text});
+
+  const url = u.href;
+  const found = [];
+
+  const add = (kind, points, text) => found.push({kind, points, text});
+
   if (userinfo) add("phishing", 3, "Text before '@' can disguise the real destination");
   if (isIp) add("general", 2, "Uses a raw IP address instead of a domain");
   if (host.includes("xn--")) add("phishing", 3, "Internationalised domain: check for look-alike characters");
-  for (const [b, real] of Object.entries(BRANDS))
-    if (host.includes(b) && host !== real && !host.endsWith("." + real)) add("phishing", 3, `Mentions '${b}' but is not on ${real}`);
-  if (/log-?in|sign-?in|verify|secure|account|password|update/i.test(url.slice(u.protocol.length + 2))) add("phishing", 1, "Login or account wording in the address");
-  if (/\.(exe|scr|msi|bat|cmd|ps1|apk|jar|vbs|js|iso|dmg)$/i.test(u.pathname)) add("malware", 3, "Links directly to an executable or script download");
+
+  for (const [b, real] of Object.entries(BRANDS)) {
+    if (host.includes(b) && host !== real && !host.endsWith("." + real)) {
+      add("phishing", 3, `Mentions '${b}' but is not on ${real}`);
+    }
+  }
+
+  if (/log-?in|sign-?in|verify|secure|account|password|update/i.test(url.slice(u.protocol.length + 2))) {
+    add("phishing", 1, "Login or account wording in the address");
+  }
+
+  if (/\.(exe|scr|msi|bat|cmd|ps1|apk|jar|vbs|js|iso|dmg)$/i.test(u.pathname)) {
+    add("malware", 3, "Links directly to an executable or script download");
+  }
+
   if (u.protocol === "http:") add("general", 1, "Not using HTTPS");
   if (!isIp && host.split(".").length >= 5) add("phishing", 1, "Unusually many subdomains");
   if (url.length > 120) add("general", 1, "Very long URL");
-  if (["bit.ly", "tinyurl.com", "t.co", "is.gd"].includes(host)) add("general", 2, "Shortened link hides the destination");
+
+  if (["bit.ly", "tinyurl.com", "t.co", "is.gd"].includes(host)) {
+    add("general", 2, "Shortened link hides the destination");
+  }
+
   const total = list => list.reduce((n, f) => n + f.points, 0);
   const bad = total(found) >= 3;
+
   const category = kind => {
-    const own = found.filter(f => f.kind === kind), hit = total(own) >= 3;
-    return {status: hit ? "Suspicious" : "Inconclusive", risk: hit ? "Medium" : "Unknown", engines: 0, indicators: own.map(f => f.text)};
+    const own = found.filter(f => f.kind === kind);
+    const hit = total(own) >= 3;
+
+    return {
+      status: hit ? "Suspicious" : "Inconclusive",
+      risk: hit ? "Medium" : "Unknown",
+      engines: 0,
+      indicators: own.map(f => f.text)
+    };
   };
-  return {url, domain: host, verdict: bad ? "SUSPICIOUS" : "INCONCLUSIVE", risk: bad ? "Medium" : "Unknown",
-    advice: bad ? "Avoid opening it until you have verified the sender." : "Threat databases were not checked. Treat this link as unverified.",
-    phishing: category("phishing"), malware: category("malware"), indicators: found.map(f => f.text),
-    google: {status: "offline"}, virustotal: {status: "offline"}};
+
+  return {
+    url,
+    domain: host,
+    verdict: bad ? "SUSPICIOUS" : "INCONCLUSIVE",
+    risk: bad ? "Medium" : "Unknown",
+    advice: bad
+      ? "Avoid opening it until you have verified the sender."
+      : "Threat databases were not checked. Treat this link as unverified.",
+    phishing: category("phishing"),
+    malware: category("malware"),
+    indicators: found.map(f => f.text),
+    google: {status: "offline"},
+    virustotal: {status: "offline"}
+  };
 }
 
 function localApi(path, options) {
-  let rows; try { rows = JSON.parse(store.get("scans") || "[]"); } catch { rows = []; }
+  let rows;
+
+  try {
+    rows = JSON.parse(store.get("scans") || "[]");
+  } catch {
+    rows = [];
+  }
+
   if (path === "/api/status") return {virustotal: false, google: false};
   if (path === "/api/history") return rows;
+
   const r = localScan(JSON.parse(options.body).url);
-  r.time = new Date().toISOString(); r.id = Date.now();
+
+  r.time = new Date().toISOString();
+  r.id = Date.now();
+
   store.set("scans", JSON.stringify([r, ...rows].slice(0, 100)));
+
   return r;
 }
+
 document.documentElement.dataset.theme = store.get("theme") || "light";
 
 async function api(path, options) {
   if (OFFLINE) return localApi(path, options);
+
   let res, data;
-  try { res = await fetch(path, options); data = await res.json(); }
-  catch { throw new Error("Could not reach the SecureLink server. Check that it is running."); }
+
+  try {
+    res = await fetch(path, options);
+    data = await res.json();
+  } catch {
+    throw new Error("Could not reach the SecureLink server. Check that it is running.");
+  }
+
   if (!res.ok) throw new Error(data.error || "The request failed.");
+
   return data;
 }
-const card = (label, value, cls = "") => `<div class="card"><small>${label}</small><b class="${cls}">${esc(value)}</b></div>`;
-const list = items => items.length ? `<ul>${items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : "<p>No local indicators found.</p>";
-const words = s => ({ok: "Answered", not_configured: "No API key", not_found: "URL not in database", submitted: "Submitted, rescan shortly", pending: "Analysis pending", rate_limited: "Quota reached", error: "Request failed", offline: "Needs the Flask backend"})[s] || s;
+
+const card = (label, value, cls = "") =>
+  `<div class="card"><small>${label}</small><b class="${cls}">${esc(value)}</b></div>`;
+
+const list = items =>
+  items.length
+    ? `<ul>${items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>`
+    : "<p>No local indicators found.</p>";
+
+const words = s => ({
+  ok: "Answered",
+  not_configured: "No API key",
+  not_found: "URL not in database",
+  submitted: "Submitted, rescan shortly",
+  pending: "Analysis pending",
+  rate_limited: "Quota reached",
+  error: "Request failed",
+  offline: "Needs the Flask backend"
+})[s] || s;
 
 function report(r, kind) {
-  const vt = r.virustotal, g = r.google;
-  const title = {MALICIOUS: "This URL is potentially malicious!", SUSPICIOUS: "This URL looks suspicious", SAFE: "No known threats detected", INCONCLUSIVE: "This URL could not be verified"}[r.verdict];
-  const types = ["malware", "phishing"].filter(k => ["Detected", "Suspicious"].includes(r[k].status)).map(k => `${k === "malware" ? "Malware" : "Phishing"} (${r[k].status.toLowerCase()})`).join(", ") || (r.verdict === "SAFE" ? "None found" : "Not determined");
-  const svg = d => `<svg viewBox="0 0 24 24">${d}</svg>`, path = d => svg(`<path d="${d}"/>`);
+  const vt = r.virustotal;
+  const g = r.google;
+
+  const title = {
+    MALICIOUS: "This URL is potentially malicious!",
+    SUSPICIOUS: "This URL looks suspicious",
+    SAFE: "No known threats detected",
+    INCONCLUSIVE: "This URL could not be verified"
+  }[r.verdict];
+
+  const types = ["malware", "phishing"]
+    .filter(k => ["Detected", "Suspicious"].includes(r[k].status))
+    .map(k => `${k === "malware" ? "Malware" : "Phishing"} (${r[k].status.toLowerCase()})`)
+    .join(", ") || (r.verdict === "SAFE" ? "None found" : "Not determined");
+
+  const svg = d => `<svg viewBox="0 0 24 24">${d}</svg>`;
+  const path = d => svg(`<path d="${d}"/>`);
+
   const bad = r.verdict === "MALICIOUS" || r.verdict === "SUSPICIOUS";
-  const mark = bad ? svg('<path fill="currentColor" stroke-width="2.4" stroke-linejoin="round" d="M12 3.5 2.5 20h19z"/><path stroke="#fff" stroke-width="2.2" stroke-linecap="round" d="M12 9.500v4.500M12 17.200v.1"/>') : (r.verdict === "SAFE" ? path("m5 12 5 5 9-10") : svg('<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16.5" r="1.1" fill="currentColor" stroke="none"/>'));
+
+  const mark = bad
+    ? svg('<path fill="currentColor" stroke-width="2.4" stroke-linejoin="round" d="M12 3.5 2.5 20h19z"/><path stroke="#fff" stroke-width="2.2" stroke-linecap="round" d="M12 9.500v4.500M12 17.200v.1"/>')
+    : (r.verdict === "SAFE"
+      ? path("m5 12 5 5 9-10")
+      : svg('<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16.5" r="1.1" fill="currentColor" stroke="none"/>'));
+
   const why = bad
-  ? "This link has suspicious indicators. Verify it before opening."
-  : r.verdict === "SAFE"
-  ? "No known threats were reported by the configured threat sources. This is not a guarantee of safety."
-  : "Not every source could check this link. Treat it as unverified.";
+    ? "This link has suspicious indicators. Verify it before opening."
+    : r.verdict === "SAFE"
+      ? "No known threats were reported by the configured threat sources. This is not a guarantee of safety."
+      : "Not every source could check this link. Treat it as unverified.";
+
   const when = new Date(r.time);
-  const row = (i, label, value) => `${i}<span>${label}:</span><span>${value}</span>`;
-  const head = `<section class="result"><div class="top"><h2>${path("M4 21V11h5v10M9 21V4h6v17M15 21v-7h5v7M3 21h18")}Scan Result</h2><span>${path("M12 7v5l3 2M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0")}Scanned: ${esc(when.toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric"}))}  -  ${esc(when.toLocaleTimeString("en-GB", {hour: "2-digit", minute: "2-digit"}))}</span></div>
-  <div class="body"><div class="mark ${r.verdict}"><div class="ring">${mark}</div><span class="pill">${r.verdict[0] + r.verdict.slice(1).toLowerCase()}</span></div>
-  <div class="info"><h3>${title}</h3><div class="url">${esc(r.url)}<button type="button" aria-label="Copy URL" title="Copy URL" data-copy="${esc(r.url)}">${path("M9 9h11v11H9zM5 15H4V4h11v1")}</button></div><p>${why}</p>
-  <div class="facts">${row(path("M8 9h8v7a4 4 0 0 1-8 0zM4 10l4 2M20 10l-4 2M3 16h5M16 16h5M5 21l4-3M19 21l-4-3M9 9a3 3 0 0 1 6 0"), "Threat Type", bad && types === "Not determined" ? "Suspicious URL" : types)}${row(svg('<path d="M12 3 4 6v5c0 5 3 8 8 10 5-2 8-5 8-10V6z"/><path fill="currentColor" d="M12 3 4 6v5h8zM12 11h8c0 5-3 8-8 10z"/>'), "VirusTotal Community Score", esc(vt.reputation ?? "Unknown"))}${row(path("M3 12h18M12 3c4 5 4 13 0 18-4-5-4-13 0-18M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0"), "Risk Level", `<span class="pill ${r.verdict}">${r.risk}</span>`)}</div></div></div>
-  <div class="advice">${path("M9 18h6M10 21h4M9 15a6 6 0 1 1 6 0v1H9z")}<div><b>Recommendation:</b><br>${esc(r.advice)}</div></div></section><div class="row no-print"><button type="button" onclick="window.print()">Download PDF Report</button></div><p class="no-print"><a href="#phishing" style="color:inherit">Phishing detection</a> | <a href="#malware" style="color:inherit">Malware detection</a></p>`; const section = k => `<h2>${k === "phishing" ? "Phishing" : "Malware"} analysis</h2><div class="grid">${card("Status", r[k].status)}${card("Risk classification", r[k].risk)}${card("Engines flagging " + k, vt.status === "ok" ? r[k].engines : "Not checked")}${card("VirusTotal Community Score", vt.reputation ?? "Unavailable")}</div>${list(r[k].indicators)}`;
-  if (kind) return `<div class="print-report">${head}${section(kind)}</div>`;
-  return `<div class="print-report">${head}<div class="grid">${card("Domain", r.domain)}${card("Risk level", r.risk)}${card("Malware", r.malware.status)}${card("Phishing", r.phishing.status)}${card("VirusTotal Community Score", vt.reputation ?? "Unavailable")}</div>
-  <h2>Threat intelligence</h2><div class="grid">${card("Google Safe Browsing", g.status === "ok" ? g.threats.join(", ") || "No match" : words(g.status))}${card("VirusTotal", vt.status === "ok" ? `${vt.stats.malicious || 0} malicious, ${vt.stats.suspicious || 0} suspicious` : words(vt.status))}</div>
-  <h2>URL structure</h2>${list(r.indicators)}</div>`;
+
+  const row = (i, label, value) =>
+    `${i}<span>${label}:</span><span>${value}</span>`;
+
+  const head = `
+  <section class="result">
+    <div class="top">
+      <h2>${path("M4 21V11h5v10M9 21V4h6v17M15 21v-7h5v7M3 21h18")}Scan Result</h2>
+      <span>${path("M12 7v5l3 2M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0")}
+        Scanned: ${esc(when.toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric"}))}
+        - ${esc(when.toLocaleTimeString("en-GB", {hour: "2-digit", minute: "2-digit"}))}
+      </span>
+    </div>
+
+    <div class="body">
+      <div class="mark ${r.verdict}">
+        <div class="ring">${mark}</div>
+        <span class="pill">${r.verdict[0] + r.verdict.slice(1).toLowerCase()}</span>
+      </div>
+
+      <div class="info">
+        <h3>${title}</h3>
+
+        <div class="url">
+          ${esc(r.url)}
+          <button type="button" aria-label="Copy URL" title="Copy URL" data-copy="${esc(r.url)}">
+            ${path("M9 9h11v11H9zM5 15H4V4h11v1")}
+          </button>
+        </div>
+
+        <p>${why}</p>
+
+        <div class="facts">
+          ${row(
+            path("M8 9h8v7a4 4 0 0 1-8 0zM4 10l4 2M20 10l-4 2M3 16h5M16 16h5M5 21l4-3M19 21l-4-3M9 9a3 3 0 0 1 6 0"),
+            "Threat Type",
+            bad && types === "Not determined" ? "Suspicious URL" : types
+          )}
+
+          ${row(
+            svg('<path d="M12 3 4 6v5c0 5 3 8 8 10 5-2 8-5 8-10V6z"/><path fill="currentColor" d="M12 3 4 6v5h8zM12 11h8c0 5-3 8-8 10z"/>'),
+            "VirusTotal Reputation Score",
+            esc(vt.reputation ?? "Unknown")
+          )}
+
+          ${row(
+            path("M3 12h18M12 3c4 5 4 13 0 18-4-5-4-13 0-18M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0"),
+            "Risk Level",
+            `<span class="pill ${r.verdict}">${r.risk}</span>`
+          )}
+        </div>
+      </div>
+    </div>
+
+    <div class="advice">
+      ${path("M9 18h6M10 21h4M9 15a6 6 0 1 1 6 0v1H9z")}
+      <div><b>Recommendation:</b><br>${esc(r.advice)}</div>
+    </div>
+  </section>
+
+  <div class="row no-print">
+    <button type="button" onclick="window.print()">Download PDF Report</button>
+  </div>
+
+  <p class="no-print">
+    <a href="#phishing" style="color:inherit">Phishing detection</a> |
+    <a href="#malware" style="color:inherit">Malware detection</a>
+  </p>`;
+
+  const section = k =>
+    `<h2>${k === "phishing" ? "Phishing" : "Malware"} analysis</h2>
+    <div class="grid">
+      ${card("Status", r[k].status)}
+      ${card("Risk classification", r[k].risk)}
+      ${card("Engines flagging " + k, vt.status === "ok" ? r[k].engines : "Not checked")}
+      ${card("VirusTotal Reputation Score", vt.reputation ?? "Unavailable")}
+    </div>
+    ${list(r[k].indicators)}`;
+
+  let content;
+
+  if (kind) {
+    content = head + section(kind);
+  } else {
+    content = head + `
+      <div class="grid">
+        ${card("Domain", r.domain)}
+        ${card("Risk level", r.risk)}
+        ${card("Malware", r.malware.status)}
+        ${card("Phishing", r.phishing.status)}
+        ${card("VirusTotal Reputation Score", vt.reputation ?? "Unavailable")}
+      </div>
+
+      <h2>Threat intelligence</h2>
+
+      <div class="grid">
+        ${card("Google Safe Browsing", g.status === "ok" ? g.threats.join(", ") || "No match" : words(g.status))}
+        ${card("VirusTotal", vt.status === "ok" ? `${vt.stats.malicious || 0} malicious, ${vt.stats.suspicious || 0} suspicious` : words(vt.status))}
+      </div>
+
+      <h2>URL structure</h2>
+      ${list(r.indicators)}
+
+      <h2>Phishing analysis</h2>
+      <div class="grid">
+        ${card("Status", r.phishing.status)}
+        ${card("Risk classification", r.phishing.risk)}
+        ${card("Engines flagging phishing", vt.status === "ok" ? r.phishing.engines : "Not checked")}
+      </div>
+      ${list(r.phishing.indicators)}
+
+      <h2>Malware analysis</h2>
+      <div class="grid">
+        ${card("Status", r.malware.status)}
+        ${card("Risk classification", r.malware.risk)}
+        ${card("Engines flagging malware", vt.status === "ok" ? r.malware.engines : "Not checked")}
+      </div>
+      ${list(r.malware.indicators)}
+    `;
+  }
+
+  return `<div class="print-report">${content}</div>`;
 }
-const table = rows => rows.length ? `<div class="table"><table><tr><th>URL</th><th>Date</th><th>Result</th><th>Risk</th></tr>${rows.map(r => `<tr><td><a style="color:inherit" href="#report/${r.id}">${esc(r.url)}</a></td><td>${esc(new Date(r.time).toLocaleDateString())}</td><td class="${r.verdict}">${r.verdict}</td><td>${esc(r.risk ?? "Unknown")}</td></tr>`).join("")}</table></div>` : "<p>No scans to show. Paste a URL on Home to run one.</p>";
-const form = `${OFFLINE ? "<p><b>Standalone mode:</b> only the URL structure is checked. Run the Flask app for VirusTotal and Google Safe Browsing results.</p>" : ""}<form class="row"><label class="field"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg><input type="text" id="url" placeholder="Enter a URL (e.g. https://example.com)" aria-label="URL to scan" maxlength="2048" required></label><button><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>Scan URL</button></form><div id="out" aria-live="polite"></div>`;
+
+const table = rows =>
+  rows.length
+    ? `<div class="table"><table>
+        <tr><th>URL</th><th>Date</th><th>Result</th><th>Risk</th></tr>
+        ${rows.map(r => `<tr>
+          <td><a style="color:inherit" href="#report/${r.id}">${esc(r.url)}</a></td>
+          <td>${esc(new Date(r.time).toLocaleDateString())}</td>
+          <td class="${r.verdict}">${r.verdict}</td>
+          <td>${esc(r.risk ?? "Unknown")}</td>
+        </tr>`).join("")}
+      </table></div>`
+    : "<p>No scans to show. Paste a URL on Home to run one.</p>";
+
+const form = `
+  ${OFFLINE ? "<p><b>Standalone mode:</b> only the URL structure is checked. Run the Flask app for VirusTotal and Google Safe Browsing results.</p>" : ""}
+  <form class="row">
+    <label class="field">
+      <svg viewBox="0 0 24 24">
+        <path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>
+      </svg>
+      <input type="text" id="url" placeholder="Enter a URL (e.g. https://example.com)" aria-label="URL to scan" maxlength="2048" required>
+    </label>
+    <button>
+      <svg viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m16 16 5 5"/>
+      </svg>
+      Scan URL
+    </button>
+  </form>
+  <div id="out" aria-live="polite"></div>`;
+
 function bindForm(kind) {
   $("form").onsubmit = async e => {
     e.preventDefault();
-    const btn = $("form button"), out = $("#out");
-    btn.disabled = true; out.innerHTML = '<p><span class="spin"></span> Checking threat sources...</p>';
+
+    const btn = $("form button");
+    const out = $("#out");
+
+    btn.disabled = true;
+    out.innerHTML = '<p><span class="spin"></span> Checking threat sources...</p>';
+
     try {
-      const r = await api("/api/scan", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({url: $("#url").value, submit: store.get("submit") === "1"})});
+      const r = await api("/api/scan", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+          url: $("#url").value,
+          submit: store.get("submit") === "1"
+        })
+      });
+
       const resultHTML = report(r, kind);
 
-if (kind === undefined) {
-  await render();
-  $("#out").innerHTML = resultHTML;
-} else {
-  out.innerHTML = resultHTML;
-}
-    } catch (err) { out.innerHTML = `<p class="MALICIOUS" role="alert">${esc(err.message)}</p>`; }
+      if (kind === undefined) {
+        await render();
+        $("#out").innerHTML = resultHTML;
+      } else {
+        out.innerHTML = resultHTML;
+      }
+    } catch (err) {
+      out.innerHTML = `<p class="MALICIOUS" role="alert">${esc(err.message)}</p>`;
+    }
+
     btn.disabled = false;
   };
 }
 
 async function render() {
-  const [page, id] = (location.hash.slice(1) || "home").split("/"), view = $("#view");
-  $("nav").innerHTML = Object.entries(pages).map(([k, [n, d]]) => `<a href="#${k}" class="${k === page ? "on" : ""}"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${n}</a>`).join("");
+  const [page, id] = (location.hash.slice(1) || "home").split("/");
+  const view = $("#view");
+
+  $("nav").innerHTML = Object.entries(pages)
+    .map(([k, [n, d]]) =>
+      `<a href="#${k}" class="${k === page ? "on" : ""}">
+        <svg viewBox="0 0 24 24"><path d="${d}"/></svg>${n}
+      </a>`
+    ).join("");
+
   try {
     if (page === "history" || page === "report") {
       const rows = await api("/api/history");
+
       if (page === "report") {
         const r = rows.find(x => x.id == id);
         view.innerHTML = "<h1>Scan report</h1>" + (r ? report(r) : "<p>Report not found.</p>");
         return;
       }
-      view.innerHTML = `<h1>Scan History</h1><div class="row"><input type="text" id="q" placeholder="Search URLs" aria-label="Search URLs"><select id="f" aria-label="Filter by result"><option value="">All results</option><option>SAFE</option><option>SUSPICIOUS</option><option>MALICIOUS</option><option>INCONCLUSIVE</option></select></div><div id="t"></div>`;
-           const draw = () => {
+
+      view.innerHTML = `
+        <h1>Scan History</h1>
+        <div class="row">
+          <input type="text" id="q" placeholder="Search URLs" aria-label="Search URLs">
+          <select id="f" aria-label="Filter by result">
+            <option value="">All results</option>
+            <option>SAFE</option>
+            <option>SUSPICIOUS</option>
+            <option>MALICIOUS</option>
+            <option>INCONCLUSIVE</option>
+          </select>
+        </div>
+        <div id="t"></div>`;
+
+      const draw = () => {
         const q = ($("#q").value || "").toLowerCase();
         const f = $("#f").value;
 
         const filtered = rows.filter(r =>
-          r.url && r.verdict &&
+          r.url &&
+          r.verdict &&
           r.url.toLowerCase().includes(q) &&
           (!f || r.verdict === f)
         );
@@ -444,77 +1570,189 @@ async function render() {
       };
 
       $("#q").oninput = $("#f").onchange = draw;
-draw();
+      draw();
+
     } else if (page === "phishing" || page === "malware") {
-      view.innerHTML = `<h1>${pages[page][0]}</h1><p>${page === "phishing" ? "Checks for brand impersonation, deceptive domains, login-page wording in the address and known phishing listings. Page content is not opened." : "Checks known malicious listings, engine detections and direct download links. Files are not downloaded."}</p>${form}`;
+      view.innerHTML = `
+        <h1>${pages[page][0]}</h1>
+        <p>${page === "phishing"
+          ? "Checks for brand impersonation, deceptive domains, login-page wording in the address and known phishing listings. Page content is not opened."
+          : "Checks known malicious listings, engine detections and direct download links. Files are not downloaded."}</p>
+        ${form}`;
+
       bindForm(page);
+
     } else if (page === "about") {
-      view.innerHTML = `<h1>About SecureLink</h1><p>A student cybersecurity project that helps people check a link before opening it. It combines URL structure analysis with Google Safe Browsing and VirusTotal, and keeps unknown results separate from safe ones.</p><p>Built with HTML, CSS, JavaScript, Python, Flask and SQLite. It never visits the scanned site.</p><h2>Key Features</h2>
-<ul>
-<li><strong>Smart URL Scanning:</strong> Analyses submitted URLs for potential security threats.</li>
-<li><strong>Google Safe Browsing:</strong> Checks URLs against Google's threat database.</li>
-<li><strong>VirusTotal Integration:</strong> Retrieves URL security detections and domain reputation.</li>
-<li><strong>Phishing Detection:</strong> Identifies suspicious links and possible brand impersonation.</li>
-<li><strong>Malware Detection:</strong> Highlights potentially dangerous URLs and file indicators.</li>
-<li><strong>URL Structure Analysis:</strong> Examines HTTPS usage, suspicious keywords and URL characteristics.</li>
-<li><strong>Security Verdicts:</strong> Categorises results as Safe, Suspicious, Malicious or Inconclusive.</li>
-<li><strong>Scan History Dashboard:</strong> Stores previous scan results with search and filters.</li>
-<li><strong>PDF Reports:</strong> Generates downloadable security scan reports.</li>
-</ul>
-<h2>Technologies Used</h2>
-<p>HTML5, CSS3, JavaScript, Python, Flask, SQLite, Google Safe Browsing API and VirusTotal API.</p>
-<h2>About the Developer</h2><div class="grid"><div class="card"><h3>Samuel B.</h3><p>Computer Science Engineering Student</p><p>Cybersecurity enthusiast passionate about network security and building practical security solutions.</p><p>Email: <a href="mailto:bsamdani2007@gmail.com">bsamdani2007@gmail.com</a></p><p>LinkedIn: <a href="https://www.linkedin.com/in/samuel-b-aa690b327/" target="_blank" rel="noopener noreferrer">View LinkedIn Profile</a></p></div></div>`;
+      view.innerHTML = `
+        <h1>About SecureLink</h1>
+        <p>A student cybersecurity project that helps people check a link before opening it. It combines URL structure analysis with Google Safe Browsing and VirusTotal, and keeps unknown results separate from safe ones.</p>
+        <p>Built with HTML, CSS, JavaScript, Python, Flask and SQLite. It never visits the scanned site.</p>`;
+
     } else if (page === "settings") {
-      const s = await api("/api/status"), ok = v => v ? "Configured" : "Missing key";
-      view.innerHTML = `<h1>Settings</h1><h2>Theme</h2><select id="theme" aria-label="Theme"><option value="light">Light</option><option value="dark">Dark</option></select><h2>Scan preferences</h2><label><input type="checkbox" id="sub"> Submit unknown URLs to VirusTotal</label><p>Submitted URLs are shared with security vendors. Leave this off for private links.</p><h2>API configuration</h2><div class="grid">${card("VirusTotal", ok(s.virustotal))}${card("Google Safe Browsing", ok(s.google))}</div><h2>Application</h2><p>SecureLink 1.0. History is stored ${OFFLINE ? "in this browser" : "locally in SQLite"}.</p>`;
+      const s = await api("/api/status");
+      const ok = v => v ? "Configured" : "Missing key";
+
+      view.innerHTML = `
+        <h1>Settings</h1>
+        <h2>Theme</h2>
+        <select id="theme" aria-label="Theme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <h2>Scan preferences</h2>
+        <label><input type="checkbox" id="sub"> Submit unknown URLs to VirusTotal</label>
+        <p>Submitted URLs are shared with security vendors. Leave this off for private links.</p>
+        <h2>API configuration</h2>
+        <div class="grid">
+          ${card("VirusTotal", ok(s.virustotal))}
+          ${card("Google Safe Browsing", ok(s.google))}
+        </div>
+        <h2>Application</h2>
+        <p>SecureLink 1.0. History is stored ${OFFLINE ? "in this browser" : "locally in SQLite"}.</p>`;
+
       $("#theme").value = document.documentElement.dataset.theme;
-      $("#theme").onchange = e => { document.documentElement.dataset.theme = e.target.value; store.set("theme", e.target.value); };
+
+      $("#theme").onchange = e => {
+        document.documentElement.dataset.theme = e.target.value;
+        store.set("theme", e.target.value);
+      };
+
       $("#sub").checked = store.get("submit") === "1";
-      $("#sub").onchange = e => store.set("submit", e.target.checked ? "1" : "0");
+
+      $("#sub").onchange = e =>
+        store.set("submit", e.target.checked ? "1" : "0");
+
     } else {
-      const rows = await api("/api/history"), count = v => rows.filter(r => r.verdict === v).length;
-      view.innerHTML = `<div class="hero"><div><span class="badge"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.400 9 8 11 4.600-2 8-6 8-11V5z"/></svg>Cybersecurity Tool</span><h1>Smart URL Security Scanner</h1><p>Detect malicious URLs and phishing websites before you click.</p></div><svg class="art" viewBox="0 0 465 280" aria-hidden="true">
-<defs><radialGradient id="g" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dcdce0"/></radialGradient>
-<linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset=".6" stop-color="#fff"/><stop offset=".97" stop-color="#000"/></linearGradient>
-<mask id="m"><rect width="465" height="280" fill="url(#f)"/></mask><clipPath id="c"><circle cx="232" cy="134" r="157"/></clipPath></defs>
-<g class="globe" mask="url(#m)"><circle cx="232" cy="134" r="157" fill="url(#g)"/>
-<g clip-path="url(#c)" fill="#cbcbd0" opacity=".65">
-<path d="M84 82l16-30 30-24 34-12 22 6-8 13 20 2-6 15-22 5-6 17-20 8 2 19-13 10-9-15-17 3-10-9z"/>
-<path d="M122 122l21 5 9 13 24 8-4 19-15 12-6 25-12 11-5-28-13-18 3-19-10-14z"/>
-<path d="M212 8l30-5 27 9-9 18-20 3-10 17-11-14-13-8z"/>
-<path d="M294 36l27 4 14 14 29 10 14 28-12 9-17-9-9 14-21-9 3-17-19-7 5-17-18-8z"/>
-<path d="M312 130l24-9 27 9 14 20-9 9 4 19-19 25-17 4-5-24-15-13 4-18z"/>
-<path d="M200 232l29-9 24 13 21-5 11 15-35 21-39-9z"/></g>
-<g fill="none" stroke="#d4d4d8" stroke-width="1.2"><ellipse cx="232" cy="142" rx="212" ry="92" transform="rotate(-20 232 142)"/><path d="M62 70C20 150 40 230 110 262M400 70c40 70 28 140-24 190"/></g></g>
-<g class="ink" fill="none" stroke="#141519" stroke-width="4.5" stroke-linecap="round"><path d="M379 66C420 54 448 62 440 83C428 114 382 141 319 165"/><path d="M91 176C52 192 28 210 33 221C40 237 96 232 157 219"/></g>
-<g class="ink" fill="#141519"><circle cx="15" cy="63" r="5.5"/><circle cx="428" cy="171" r="5"/></g>
-<path fill="#1d1e22" stroke="#fff" stroke-opacity=".25" d="M243 48C266 66 292 76 318 79V142C318 185 290 215 243 236C196 215 168 185 168 142V79C194 76 220 66 243 48Z"/>
-<path fill="#0b0c0e" d="M243 48C266 66 292 76 318 79V142C318 185 290 215 243 236Z"/>
-<path fill="none" stroke="#fff" stroke-width="10" d="M224 125v-15a19 19 0 0 1 38 0v15"/>
-<rect x="210" y="122" width="66" height="53" rx="9" fill="#fff"/>
-<path fill="#141519" d="M243 137a8 8 0 0 1 4 15l3 12h-14l3-12a8 8 0 0 1 4-15z"/></svg></div>${form}<h2>Security overview</h2><div class="grid">${card("Total scans", rows.length)}${card("No known threats", count("SAFE"), "SAFE")}${card("Suspicious", count("SUSPICIOUS"), "SUSPICIOUS")}${card("Malicious", count("MALICIOUS"), "MALICIOUS")}${card("Inconclusive", count("INCONCLUSIVE"))}</div><h2>Recent scan activity</h2>${table(rows.slice(0, 5))}`;
+      const rows = await api("/api/history");
+      const count = v => rows.filter(r => r.verdict === v).length;
+
+      view.innerHTML = `
+        <div class="hero">
+          <div>
+            <span class="badge">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2 4 5v6c0 5 3.400 9 8 11 4.600-2 8-6 8-11V5z"/>
+              </svg>
+              Cybersecurity Tool
+            </span>
+
+            <h1>Smart URL Security Scanner</h1>
+            <p>Detect malicious URLs and phishing websites before you click.</p>
+          </div>
+
+          <svg class="art" viewBox="0 0 465 280" aria-hidden="true">
+            <defs>
+              <radialGradient id="g" cx=".38" cy=".3" r=".75">
+                <stop offset="0" stop-color="#fff"/>
+                <stop offset="1" stop-color="#dcdce0"/>
+              </radialGradient>
+
+              <linearGradient id="f" x1="0" y1="0" x2="0" y2="1">
+                <stop offset=".6" stop-color="#fff"/>
+                <stop offset=".97" stop-color="#000"/>
+              </linearGradient>
+
+              <mask id="m">
+                <rect width="465" height="280" fill="url(#f)"/>
+              </mask>
+
+              <clipPath id="c">
+                <circle cx="232" cy="134" r="157"/>
+              </clipPath>
+            </defs>
+
+            <g class="globe" mask="url(#m)">
+              <circle cx="232" cy="134" r="157" fill="url(#g)"/>
+
+              <g clip-path="url(#c)" fill="#cbcbd0" opacity=".65">
+                <path d="M84 82l16-30 30-24 34-12 22 6-8 13 20 2-6 15-22 5-6 17-20 8 2 19-13 10-9-15-17 3-10-9z"/>
+                <path d="M122 122l21 5 9 13 24 8-4 19-15 12-6 25-12 11-5-28-13-18 3-19-10-14z"/>
+                <path d="M212 8l30-5 27 9-9 18-20 3-10 17-11-14-13-8z"/>
+                <path d="M294 36l27 4 14 14 29 10 14 28-12 9-17-9-9 14-21-9 3-17-19-7 5-17-18-8z"/>
+                <path d="M312 130l24-9 27 9 14 20-9 9 4 19-19 25-17 4-5-24-15-13 4-18z"/>
+                <path d="M200 232l29-9 24 13 21-5 11 15-35 21-39-9z"/>
+              </g>
+
+              <g fill="none" stroke="#d4d4d8" stroke-width="1.2">
+                <ellipse cx="232" cy="142" rx="212" ry="92" transform="rotate(-20 232 142)"/>
+                <path d="M62 70C20 150 40 230 110 262M400 70c40 70 28 140-24 190"/>
+              </g>
+            </g>
+
+            <g class="ink" fill="none" stroke="#141519" stroke-width="4.5" stroke-linecap="round">
+              <path d="M379 66C420 54 448 62 440 83C428 114 382 141 319 165"/>
+              <path d="M91 176C52 192 28 210 33 221C40 237 96 232 157 219"/>
+            </g>
+
+            <g class="ink" fill="#141519">
+              <circle cx="15" cy="63" r="5.5"/>
+              <circle cx="428" cy="171" r="5"/>
+            </g>
+
+            <path fill="#1d1e22" stroke="#fff" stroke-opacity=".25"
+              d="M243 48C266 66 292 76 318 79V142C318 185 290 215 243 236C196 215 168 185 168 142V79C194 76 220 66 243 48Z"/>
+
+            <path fill="#0b0c0e"
+              d="M243 48C266 66 292 76 318 79V142C318 185 290 215 243 236Z"/>
+
+            <path fill="none" stroke="#fff" stroke-width="10"
+              d="M224 125v-15a19 19 0 0 1 38 0v15"/>
+
+            <rect x="210" y="122" width="66" height="53" rx="9" fill="#fff"/>
+
+            <path fill="#141519"
+              d="M243 137a8 8 0 0 1 4 15l3 12h-14l3-12a8 8 0 0 1 4-15z"/>
+          </svg>
+        </div>
+
+        ${form}
+
+        <h2>Security overview</h2>
+
+        <div class="grid">
+          ${card("Total scans", rows.length)}
+          ${card("No known threats", count("SAFE"), "SAFE")}
+          ${card("Suspicious", count("SUSPICIOUS"), "SUSPICIOUS")}
+          ${card("Malicious", count("MALICIOUS"), "MALICIOUS")}
+          ${card("Inconclusive", count("INCONCLUSIVE"))}
+        </div>
+
+        <h2>Recent scan activity</h2>
+        ${table(rows.slice(0, 5))}`;
+
       bindForm();
     }
-  } catch (err) { view.innerHTML = `<p class="MALICIOUS" role="alert">${esc(err.message)}</p>`; }
+
+  } catch (err) {
+    view.innerHTML = `<p class="MALICIOUS" role="alert">${esc(err.message)}</p>`;
+  }
 }
-addEventListener("hashchange", render); render();
-$("#mode").onclick = () => { const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = t; store.set("theme", t); if ($("#theme")) $("#theme").value = t; };
-document.addEventListener("click", e => { const b = e.target.closest("[data-copy]"); if (b) navigator.clipboard?.writeText(b.dataset.copy).then(() => { b.title = "Copied"; b.style.opacity = .4; setTimeout(() => b.style.opacity = 1, 800); }); });
+
+addEventListener("hashchange", render);
+render();
+
+$("#mode").onclick = () => {
+  const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+
+  document.documentElement.dataset.theme = t;
+  store.set("theme", t);
+
+  if ($("#theme")) $("#theme").value = t;
+};
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-copy]");
+
+  if (b) {
+    navigator.clipboard?.writeText(b.dataset.copy).then(() => {
+      b.title = "Copied";
+      b.style.opacity = .4;
+
+      setTimeout(() => b.style.opacity = 1, 800);
+    });
+  }
+});
 </script>
+
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

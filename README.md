@@ -83,31 +83,29 @@ Computer Science Engineering Student
 
 Cybersecurity enthusiast interested in network security and practical security solutions.
 
-
-
 \## Project Screenshots
 
 
 
-\### 1. Home / URL Scanner
+\### Home / URL Scanner
 
 !\[SecureLink Home](Secure%20Screenshots/1.png)
 
 
 
-\### 2. SAFE Scan Result
+\### SAFE Scan Result
 
 !\[SecureLink Safe Result](Secure%20Screenshots/2.png)
 
 
 
-\### 3. MALICIOUS Scan Result
+\### MALICIOUS Scan Result
 
 !\[SecureLink Malicious Result](Secure%20Screenshots/3.png)
 
 
 
-\### 4. Dashboard
+\### Dashboard
 
 !\[SecureLink Dashboard](Secure%20Screenshots/4.png)
 
